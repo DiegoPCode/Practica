@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portada · Ejercicios Exponenciales</title>
+<style>
+  :root{
+    --bg:#0b0e14; --ink:#eaf0ff; --muted:#acb6cf;
+    --card:#121622; --card2:#161b2b; --glass:rgba(255,255,255,.06);
+    --accent:#ffd369; --pink:#ff5ea8; --cyan:#46d3ff; --lime:#b6f7c6; --red:#ff3b3b;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0; background: radial-gradient(1300px 900px at 80% 10%, #1a2134 0%, #0b0e14 55%); color:var(--ink);
+       font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans"; overflow-x:hidden}
+
+  /* Fondo animado sutil con gradientes que respiran */
+  .bg-anim{ position:fixed; inset:-10%; z-index:-1; filter: blur(60px); opacity:.65; }
+  .blob{ position:absolute; width:40vmax; height:40vmax; border-radius:50%; mix-blend-mode: screen; }
+  .b1{ background:#2c3e9f; left:5%; top:10%; animation: float1 18s ease-in-out infinite }
+  .b2{ background:#8c276a; right:0; top:30%; animation: float2 22s ease-in-out infinite }
+  .b3{ background:#0ea5; left:30%; bottom:0; animation: float3 26s ease-in-out infinite }
+  @keyframes float1{ 50%{ transform: translate(6%, -4%) scale(1.05) } }
+  @keyframes float2{ 50%{ transform: translate(-8%, 6%) scale(1.08) } }
+  @keyframes float3{ 50%{ transform: translate(4%, -6%) scale(1.06) } }
+
+  .wrap{ max-width:1200px; margin:0 auto; padding:56px 20px 40px }
+
+  /* Header */
+  header{ display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:24px }
+  .brand{ display:flex; align-items:center; gap:14px }
+  .logo{ width:44px; height:44px; border-radius:12px; background:conic-gradient(from 210deg, #1d2671, #c33764, #1d2671); box-shadow:0 10px 24px rgba(0,0,0,.45) }
+  .title{ margin:0; font-size:clamp(1.1rem, .8rem + 1.2vw, 1.6rem); letter-spacing:.5px }
+  .settings{ display:flex; gap:8px }
+  .btn{ border:0; padding:10px 14px; border-radius:10px; background:var(--glass); color:var(--ink); cursor:pointer; font-weight:700; backdrop-filter: blur(6px);
+        border:1px solid rgba(255,255,255,.08); transition: transform .15s ease, filter .15s ease }
+  .btn:hover{ transform: translateY(-1px); filter: brightness(1.08) }
+
+  /* Hero */
+  .hero{ text-align:center; padding:40px 0 10px }
+  .name{ font-size: clamp(2rem, 1.4rem + 5vw, 5rem); margin:0; line-height:1.05; letter-spacing:.5px; color:var(--accent); text-shadow: 0 8px 30px rgba(0,0,0,.55) }
+  .subtitle{ margin:8px 0 0; color:var(--muted); font-size: clamp(.95rem, .8rem + .5vw, 1.15rem) }
+
+  /* Grid de cards */
+  .grid{ display:grid; grid-template-columns: 1fr 1fr; gap:22px; margin-top:28px }
+  @media (max-width:980px){ .grid{ grid-template-columns:1fr } }
+
+  .card{
+    position:relative; border-radius:18px; overflow:hidden; border:1px solid rgba(255,255,255,.1);
+    background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03));
+    box-shadow:0 18px 50px rgba(0,0,0,.35); isolation:isolate; min-height: 280px;
+  }
+  .card > .content{ position:relative; z-index:2; padding:24px }
+  .card h2{ margin:0 0 6px; font-size: clamp(1.2rem, 1rem + .8vw, 1.6rem) }
+  .card p{ margin:0; color:var(--muted) }
+  .card a.cta{ display:inline-block; margin-top:14px; padding:10px 14px; font-weight:800; text-decoration:none; color:#111;
+               background:var(--accent); border-radius:10px; border:0; transition: transform .15s ease, filter .15s ease }
+  .card a.cta:hover{ transform: translateY(-1px); filter:brightness(1.08)}
+
+  /* Decoraciones y animaciones de cada card */
+  /* Card C-14 */
+  .c14 .orbit{ position:absolute; inset:0; z-index:1; pointer-events:none }
+  .c14 .electron{
+    position:absolute; width:10px; height:10px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan);
+    animation: orbit 7s linear infinite; opacity:.9
+  }
+  .c14 .electron:nth-child(1){ top:50%; left:50%; transform-origin:-120px -60px }
+  .c14 .electron:nth-child(2){ top:50%; left:50%; transform-origin:140px 40px; animation-duration:9s }
+  .c14 .electron:nth-child(3){ top:50%; left:50%; transform-origin:-80px 120px; animation-duration:11s }
+  @keyframes orbit{ to{ transform: rotate(360deg) translateX(1px) } }
+  .c14 .decay{ position:absolute; bottom:-40px; left:20px; width:2px; height:120px; background:linear-gradient(var(--pink), transparent); opacity:0 }
+
+  .card.c14:hover .decay{ animation: decayFx 1.2s ease-out forwards }
+  @keyframes decayFx{ 20%{ opacity:1; transform: translateY(-60px) scaleY(1.2) } 100%{ opacity:0; transform: translateY(-120px) scaleY(.2) } }
+
+  /* Card Crimen */
+  .crime .lights{ position:absolute; inset:-20%; z-index:1; pointer-events:none; mix-blend-mode: screen; opacity:.5; }
+  .crime .red, .crime .blue{ position:absolute; width:50%; height:100%; filter: blur(60px) }
+  .crime .red{ left:0; background: radial-gradient(circle at 30% 70%, rgba(255,0,0,.6), transparent 60%) }
+  .crime .blue{ right:0; background: radial-gradient(circle at 70% 30%, rgba(0,180,255,.6), transparent 60%) }
+  .crime .tape{ position:absolute; left:-20%; right:-20%; height:46px; top:24px; 
+                background: repeating-linear-gradient(135deg, var(--accent) 0 36px, #111 36px 72px); border:1px solid #000; transform: rotate(-6deg);
+                opacity:.0; transition: opacity .3s ease }
+  .card.crime:hover .tape{ opacity:.95 }
+  .card.crime:hover .lights{ animation: siren 1.4s ease-in-out infinite }
+  @keyframes siren{ 50%{ filter: hue-rotate(15deg); opacity:.8 } }
+
+  footer{ text-align:center; margin:26px 0 8px; color:var(--muted) }
+</style>
+</head>
+<body>
+  <div class="bg-anim" aria-hidden="true">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <h1 class="title">Ejercicios Exponenciales</h1>
+      </div>
+      
+    </header>
+
+    <section class="hero">
+      <h2 class="name" id="heroName">TU NOMBRE AQUÍ</h2>
+      <p class="subtitle">Selecciona un ejercicio para abrir su simulación interactiva.</p>
+    </section>
+
+    <section class="grid">
+      <!-- Card 1: Carbono-14 -->
+      <article class="card c14">
+        <div class="content">
+          <h2>Ejercicio 32 · Datación por Carbono-14</h2>
+          <p>Calcula la edad de una muestra usando vida media y porcentaje de C‑14.</p>
+          <!-- Ajusta el enlace al nombre real del archivo de tu ejercicio 32 -->
+          <a class="cta" href="ejercicio32.html">Abrir simulador</a>
+        </div>
+        <div class="orbit">
+          <div class="electron"></div>
+          <div class="electron"></div>
+          <div class="electron"></div>
+          <div class="decay"></div>
+        </div>
+      </article>
+
+      <!-- Card 2: Ley de enfriamiento y hora de muerte -->
+      <article class="card crime">
+        <div class="content">
+          <h2>Ejercicio 36 · Ley de enfriamiento</h2>
+          <p>Estima la hora de muerte con dos mediciones de temperatura y Ts.</p>
+          <!-- Ajusta el enlace al nombre real del archivo de tu ejercicio 36 -->
+          <a class="cta" href="ejercicio36.html">Abrir simulador</a>
+        </div>
+        <div class="lights">
+          <div class="red"></div>
+          <div class="blue"></div>
+        </div>
+        <div class="tape" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <footer>
+     
+    </footer>
+  </div>
+
+<script>
+  // Guardar/recuperar nombre del usuario
+  const nameEl = document.getElementById('heroName');
+  const setBtn = document.getElementById('setName');
+  const KEY = 'index_user_name_v1';
+
+  function setName(newName){
+    const clean = (newName || '').trim();
+    if(clean){
+      localStorage.setItem(KEY, clean);
+      nameEl.textContent = clean;
+    }
+  }
+  // Carga inicial
+  const saved = localStorage.getItem(KEY);
+  if(saved){ nameEl.textContent = saved; }
+
+  setBtn.addEventListener('click', ()=>{
+    const current = localStorage.getItem(KEY) || '';
+    const v = prompt('Escribe tu nombre como quieres que aparezca en portada:', current);
+    if(v !== null) setName(v);
+  });
+
+  // Mejoras UX: efecto micro al pasar mouse por cards
+  for(const card of document.querySelectorAll('.card')){
+    card.addEventListener('mousemove', (e)=>{
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left; const y = e.clientY - r.top;
+      card.style.setProperty('--mx', x+'px');
+      card.style.setProperty('--my', y+'px');
+      card.style.background = `radial-gradient(240px 180px at ${x}px ${y}px, rgba(255,255,255,.08), rgba(255,255,255,.03))`;
+    });
+    card.addEventListener('mouseleave', ()=>{
+      card.style.background = 'linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.03))';
+    });
+  }
+</script>
+</body>
+</html>

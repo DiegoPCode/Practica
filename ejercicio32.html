@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Datación por Carbono-14</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      background: rgba(0, 0, 0, 0.75);
+      padding: 30px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #ffd369;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      text-align: left;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 1rem;
+    }
+
+    button {
+      background: #ffd369;
+      border: none;
+      padding: 12px 20px;
+      font-size: 1rem;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+
+    button:hover {
+      background: #ffb703;
+      transform: scale(1.05);
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .step {
+      font-size: 0.95rem;
+      margin: 5px 0;
+      color: #d4d4d4;
+    }
+
+    .final {
+      font-size: 1.3rem;
+      margin-top: 10px;
+      color: #ffd369;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Datación por Carbono-14</h1>
+    <p>Ingresa los datos para calcular la edad aproximada de una muestra.</p>
+
+    <label for="halfLife">Vida media del C-14 (años):</label>
+    <input type="number" id="halfLife" value="5730">
+
+    <label for="percent">Porcentaje actual de C-14 (% del original):</label>
+    <input type="number" id="percent" value="77.45" step="0.01">
+
+    <button onclick="calcular()">Calcular Edad</button>
+
+    <div class="result" id="output"></div>
+  </div>
+
+  <script>
+    function calcular() {
+      const halfLife = parseFloat(document.getElementById('halfLife').value);
+      const percent = parseFloat(document.getElementById('percent').value) / 100;
+
+      // Paso 1: calcular constante k
+      const k = Math.log(0.5) / halfLife;
+
+      // Paso 2: calcular tiempo t
+      const t = Math.log(percent) / k;
+
+      // Paso 3: redondear
+      const rounded = Math.round(t);
+
+      // Mostrar resultados
+      document.getElementById('output').innerHTML = `
+        <div class="step">Constante de decaimiento k = ln(0.5)/${halfLife} = ${k.toExponential(6)}</div>
+        <div class="step">Ecuación: f(t)/f(0) = ${percent}</div>
+        <div class="step">t = ln(${percent}) / ${k.toExponential(6)}</div>
+        <div class="final">Edad estimada: ${rounded} años</div>
+      `;
+    }
+  </script>
+</body>
+</html>
